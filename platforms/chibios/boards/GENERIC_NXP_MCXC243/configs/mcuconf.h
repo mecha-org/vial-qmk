@@ -10,9 +10,8 @@
  *
  * MCG-Lite in HIRC mode: the 48 MHz internal oscillator is the system clock
  * and also clocks USB (SIM_SOPT2[USBSRC] = 1, with USB clock recovery, so no
- * crystal is needed). The KL2x port does not write SIM_CLKDIV1 in this mode,
- * so the dividers keep their reset values, which FOPT[LPBOOT] = 11 sets to
- * 1 (core/system, 48 MHz) and 2 (bus/flash, 24 MHz) (reference manual 5.5.1).
+ * crystal is needed). The KL2x port sets SIM_CLKDIV1 to OUTDIV1 = 1
+ * (core/system, 48 MHz) and its default OUTDIV4 = 2 (bus/flash, 24 MHz).
  * Same settings as the KL27Z test project of ChibiOS-Contrib.
  */
 #define KINETIS_MCGLITE_MODE KINETIS_MCGLITE_MODE_HIRC
